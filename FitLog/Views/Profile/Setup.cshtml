@@ -1,0 +1,62 @@
+﻿@model FitLog.Models.ViewModels.ProfileSetupViewModel
+
+@{
+    ViewData["Title"] = "Profile Setup";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-1 fw-bold">Set Up Your Profile</h4>
+                <p class="small text-white-50 mb-0">Enter your metrics to calculate daily target macros</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form asp-action="Setup" asp-controller="Profile" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small" role="alert"></div>
+
+                    <!-- Weight -->
+                    <div class="mb-3">
+                        <label asp-for="Weight" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <input asp-for="Weight" type="number" step="0.1" class="form-control" placeholder="e.g. 75.5" />
+                            <span class="input-group-text">kg</span>
+                        </div>
+                        <span asp-validation-for="Weight" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Height -->
+                    <div class="mb-3">
+                        <label asp-for="Height" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <input asp-for="Height" type="number" step="0.1" class="form-control" placeholder="e.g. 178" />
+                            <span class="input-group-text">cm</span>
+                        </div>
+                        <span asp-validation-for="Height" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Fitness Goal -->
+                    <div class="mb-4">
+                        <label asp-for="Goal" class="form-label fw-semibold"></label>
+                        <select asp-for="Goal" asp-items="Html.GetEnumSelectList<FitLog.Models.FitnessGoal>()" class="form-select">
+                            <option value="">-- Select Goal --</option>
+                        </select>
+                        <span asp-validation-for="Goal" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-semibold">Calculate & Save Targets</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,74 @@
+﻿@model IEnumerable<FitLog.Models.DailyLog>
+
+@{
+    ViewData["Title"] = "Today's Meals";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="fw-bold mb-0">Today's Meals</h2>
+            <p class="text-muted small mb-0">@DateTime.Today.ToString("dddd, MMMM dd, yyyy")</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary fw-semibold">
+            + Log Meal
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center py-4">
+            <p class="mb-2">No meals logged for today yet.</p>
+            <a asp-action="Create" class="btn btn-sm btn-outline-primary">Add Your First Meal</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Quantity</th>
+                            <th>Calories</th>
+                            <th>Protein</th>
+                            <th>Carbs</th>
+                            <th>Fats</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.FoodItem?.Name</td>
+                                <td>@item.QuantityInGrams g</td>
+                                <td>@item.TotalCalories.ToString("F0") kcal</td>
+                                <td>@item.TotalProtein.ToString("F1") g</td>
+                                <td>@item.TotalCarbs.ToString("F1") g</td>
+                                <td>@item.TotalFats.ToString("F1") g</td>
+                                <td class="text-end">
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to remove this item?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="table-group-divider fw-bold">
+                        <tr class="table-secondary">
+                            <td>Total</td>
+                            <td>@Model.Sum(x => x.QuantityInGrams) g</td>
+                            <td>@Model.Sum(x => x.TotalCalories).ToString("F0") kcal</td>
+                            <td>@Model.Sum(x => x.TotalProtein).ToString("F1") g</td>
+                            <td>@Model.Sum(x => x.TotalCarbs).ToString("F1") g</td>
+                            <td>@Model.Sum(x => x.TotalFats).ToString("F1") g</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    }
+</div>

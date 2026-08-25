@@ -1,8 +1,106 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model FitLog.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Daily Macro Overview</h2>
+            <span class="badge bg-secondary">Goal: @Model.Goal</span>
+            <span class="badge bg-light text-dark border">Weight: @Model.Weight kg</span>
+        </div>
+        <a asp-controller="DailyLogs" asp-action="Create" class="btn btn-primary fw-semibold">
+            + Log Meal
+        </a>
+    </div>
+
+    <!-- Macro Progress Cards -->
+    <div class="row g-3 mb-4">
+        <!-- Calories -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-2">Calories</h6>
+                    <h4 class="fw-bold mb-2">@Model.ConsumedCalories / @Model.TargetCalories <span class="fs-6 fw-normal text-muted">kcal</span></h4>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-warning" style="width: @Model.CaloriesPercent%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Protein -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-2">Protein</h6>
+                    <h4 class="fw-bold mb-2 text-danger">@Model.ConsumedProtein / @Model.TargetProtein <span class="fs-6 fw-normal text-muted">g</span></h4>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-danger" style="width: @Model.ProteinPercent%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carbs -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-2">Carbs</h6>
+                    <h4 class="fw-bold mb-2 text-primary">@Model.ConsumedCarbs / @Model.TargetCarbs <span class="fs-6 fw-normal text-muted">g</span></h4>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-primary" style="width: @Model.CarbsPercent%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fats -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-2">Fats</h6>
+                    <h4 class="fw-bold mb-2 text-success">@Model.ConsumedFats / @Model.TargetFats <span class="fs-6 fw-normal text-muted">g</span></h4>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: @Model.FatsPercent%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Meals Summary -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">Today's Logged Items</h5>
+            <a asp-controller="DailyLogs" asp-action="Index" class="btn btn-sm btn-outline-secondary">View Full Table</a>
+        </div>
+        <div class="card-body p-0">
+            @if (!Model.TodaysMeals.Any())
+            {
+                <p class="text-muted text-center py-4 mb-0">No meals logged yet today.</p>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var log in Model.TodaysMeals)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <h6 class="mb-0 fw-semibold">@log.FoodItem?.Name</h6>
+                                <small class="text-muted">@log.QuantityInGrams g</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-light text-dark border">@log.TotalCalories.ToString("F0") kcal</span>
+                                <span class="badge bg-light text-danger border">@log.TotalProtein.ToString("F1") g Protein</span>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
 </div>

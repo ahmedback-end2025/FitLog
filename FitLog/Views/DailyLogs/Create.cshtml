@@ -1,0 +1,53 @@
+﻿@model FitLog.Models.DailyLog
+
+@{
+    ViewData["Title"] = "Log Meal";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-1 fw-bold">Log a Meal</h4>
+                <p class="small text-white-50 mb-0">Select food item and specify amount</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small" role="alert"></div>
+
+                    <!-- Food Item Dropdown -->
+                    <div class="mb-3">
+                        <label asp-for="FoodItemId" class="form-label fw-semibold">Food Item</label>
+                        <select asp-for="FoodItemId" asp-items="ViewBag.FoodItems" class="form-select">
+                            <option value="">-- Select Food --</option>
+                        </select>
+                        <span asp-validation-for="FoodItemId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Quantity in Grams -->
+                    <div class="mb-4">
+                        <label asp-for="QuantityInGrams" class="form-label fw-semibold">Quantity (Grams)</label>
+                        <div class="input-group">
+                            <input asp-for="QuantityInGrams" type="number" step="1" min="1" class="form-control" placeholder="e.g. 200" />
+                            <span class="input-group-text">g</span>
+                        </div>
+                        <span asp-validation-for="QuantityInGrams" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1 fw-semibold">Add Meal</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
