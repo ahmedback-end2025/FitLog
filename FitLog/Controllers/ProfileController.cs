@@ -68,7 +68,7 @@ namespace FitLog.Controllers
             double remainingCalories = targetCalories - (proteinCalories + fatCalories);
             double targetCarbs = remainingCalories > 0 ? remainingCalories / 4 : 0;
 
-            // 4. حفظ البيانات في حساب المستخدم
+            
             user.Weight = model.Weight;
             user.Height = model.Height;
             user.Goal = model.Goal;

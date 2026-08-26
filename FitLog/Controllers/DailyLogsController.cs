@@ -55,10 +55,10 @@ namespace FitLog.Controllers
             dailyLog.UserId = user.Id;
             dailyLog.Date = DateTime.Today;
 
-            // تجاهل الخصائص دي عشان الفورم ميضربش Error
+          
             ModelState.Remove("UserId");
             ModelState.Remove("User");
-            ModelState.Remove("FoodItem"); // السطر ده كان ناقص
+            ModelState.Remove("FoodItem"); 
 
             if (ModelState.IsValid)
             {

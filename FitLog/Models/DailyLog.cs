@@ -15,14 +15,13 @@ namespace FitLog.Models
 
         [ForeignKey("UserId")]
         [ValidateNever]
-        public ApplicationUser? User { get; set; } // إضافة ?
-
+        public ApplicationUser? User { get; set; } 
         [Required]
         public int FoodItemId { get; set; }
 
         [ForeignKey("FoodItemId")]
         [ValidateNever]
-        public FoodItem? FoodItem { get; set; } // إضافة ?
+        public FoodItem? FoodItem { get; set; } 
 
         [Required]
         public double QuantityInGrams { get; set; }

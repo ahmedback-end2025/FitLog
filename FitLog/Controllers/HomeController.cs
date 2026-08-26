@@ -41,7 +41,6 @@ namespace FitLog.Controllers
             var today = DateTime.Today;
             var tomorrow = today.AddDays(1);
 
-            // ????? ??? ??? ???????
             var todaysMeals = await _context.DailyLogs
                 .Include(d => d.FoodItem)
                 .Where(d => d.UserId == user.Id && d.Date >= today && d.Date < tomorrow)
